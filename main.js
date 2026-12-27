@@ -29,7 +29,7 @@ function displayGallery(){
   document.querySelector('.dialog-controls').hidden=activeGallery.length<2;
 }
 document.querySelectorAll('[data-gallery]').forEach(button=>button.addEventListener('click',()=>{
-  lastOpener=button;activeGallery=galleries[button.dataset.gallery]||[];galleryIndex=0;
+  lastOpener=button;activeGallery=galleries[button.dataset.gallery]||[];galleryIndex=Math.min(Number(button.dataset.galleryIndex)||0,Math.max(0,activeGallery.length-1));
   if(!activeGallery.length)return;
   displayGallery();dialog.showModal();
   document.querySelector('.dialog-close').focus();
